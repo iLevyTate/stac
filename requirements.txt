@@ -18,7 +18,7 @@ spikingjelly>=0.0.0.0.14
 # Note: Use pre-release for latest features: pip install spikingjelly[cuda] -U --pre
 
 # Efficient Training and Quantization (optional; used by the quantized conversion paths)
-bitsandbytes>=0.45.0,<1.0.0
+bitsandbytes>=0.50.2,<1.0.0
 accelerate>=1.16.0,<2.0.0
 
 # Parameter-efficient finetuning (LoRA adapters for distillation)
