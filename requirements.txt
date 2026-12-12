@@ -18,7 +18,9 @@ numpy>=2.5.5,<3.0.0; python_version >= "3.13"
 packaging>=26.4
 
 # Spiking Neural Networks
-spikingjelly>=0.0.0.0.14
+# SpikingJelly 2.1 requires Python 3.11 or newer.
+spikingjelly>=0.0.0.0.14; python_version < "3.11"
+spikingjelly>=2.1.0; python_version >= "3.11"
 # Note: Use pre-release for latest features: pip install spikingjelly[cuda] -U --pre
 
 # Efficient Training and Quantization (optional; used by the quantized conversion paths)
