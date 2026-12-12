@@ -30,7 +30,7 @@ accelerate>=1.16.0,<2.0.0
 peft>=0.22.0,<1.0.0
 
 # Progress Monitoring
-tqdm>=4.65.0
+tqdm>=4.70.1
 
 # spikingjelly's ann2snn module imports requests without declaring it, and transformers 5
 # no longer pulls it in. 2.33 fixes the temp-file reuse advisory GHSA-gc5v-m9x4-r6x2.
