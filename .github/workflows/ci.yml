@@ -80,15 +80,20 @@ jobs:
         python -c "import stac_v1; from stac_v1 import DLPFCTransformer; print('✓ stac_v1')"
       continue-on-error: false
 
-    - name: Run STAC V1 unit tests (gating)
-      run: |
-        python tests/test_v1.py
-
     - name: Build offline test models
       # Generates tiny GPT-2 / Llama / GQA-Llama checkpoints locally so the suite does
       # not depend on huggingface.co being reachable from the runner.
       run: |
         python scripts/make_test_models.py --out local/test-models
+
+    - name: Run STAC V1 unit tests (gating)
+      # Use the generated model here too. The hub default (sshleifer/tiny-gpt2) ships only a
+      # pre-zipfile pytorch_model.bin, which torch 2.16 refuses to load with
+      # weights_only=True; the generated model is saved as safetensors.
+      env:
+        STAC_TEST_MODEL: local/test-models/tiny-gpt2
+      run: |
+        python tests/test_v1.py
 
     - name: Run the pytest suite (gating)
       # tests/test_conversational_snn.py used to be uncollectable (its test functions
