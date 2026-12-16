@@ -34,6 +34,11 @@ corrigendum offers the chapter's editor as a verification path.
 
 ### Changed
 
+- Documentation now points to IGI Global's published correction notice for the chapter
+  [Aligned Minds, Efficient Machines](https://www.igi-global.com/chapter/aligned-minds-efficient-machines/395140), dated December 3, 2026: `README.md`,
+  `stac_v1/README.md`, `CITATION.cff` (chapter URL, pages 113–154), `docs/findings-summary.md`
+  and `docs/corrigendum-runbook.md`. No code change.
+
 - Springer corrigendum (runbook step 14). On October 19 the published chapter still showed the
   old references and no Correction notice. On October 27 the revision corrected reference 4’s
   publication details and the SCANAQ wording in Section 2.2. Reference 9 still ended in “(2021).”

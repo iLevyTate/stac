@@ -21,7 +21,7 @@ Publisher correspondence recorded through 2026-10-31.
 | Quoted passages | all five Part I passages and the Appendix B tables match the submitted manuscript verbatim |
 | Appendix B PDF | rendered from SCAN-Resources `Forms/Appendix-B-Scoring-v2.0.md` (`main`, ae7c7d0) with headless Chromium on 2026-09-09, 8 pages, metadata guard 0 hits, delivered as a file (not committed: the repository's PDFs are the published 1.0.0 record). It is not attached to the draft; attach it at send. |
 | Send copy | The Gmail draft could not be used: Gmail rewrites every URL in a stored draft into a `google.com/url?q=` redirect, and did so again after a clean re-save. The draft was retitled "DO NOT SEND FROM GMAIL" and the letter was sent instead from a plain-text copy pasted into a new message from the university account. That copy is recorded as `corrigendum-sent-2026-09-13.md`. |
-| IGI outcome | Accepted 2026-10-01; confirmed 2026-10-06: both chapters, DOIs unchanged, correction notice on the website and in the chapters, about eight weeks. Step 13. |
+| IGI outcome | Accepted 2026-10-01; confirmed 2026-10-06: both chapters, DOIs unchanged, correction notice on the website and in the chapters, about eight weeks. Notice live on the [Aligned Minds chapter page](https://www.igi-global.com/chapter/aligned-minds-efficient-machines/395140), dated 2026-12-03; not yet shown on the [Beyond Intelligence chapter page](https://www.igi-global.com/chapter/beyond-intelligence/380428) as of 2026-12-16. Step 13. |
 | Springer outcome | Vendor refused 2026-09-28; rerouted through the SEET 2025 volume editor 2026-10-01; proof reviewed and conditionally approved 2026-10-31. Final PDF and linked erratum still need verification. Step 14. |
 | Branch housekeeping | Not done: origin still carries six branches besides `main` and the current working branch. `claude/stac-doi-metadata-wbiwdd` held one stranded commit (17ab08d, the full Tate (2025a) form in the two superseded drafts), cherry-picked on 2026-09-09; `claude/stac-doi-metadata-yw5zvv` is an older superset that `main` has overtaken; `docs/readme-rewrite` is PR #25, closed unmerged on 2026-09-09; the other three are fully merged. All six can be deleted. |
 
@@ -257,6 +257,12 @@ appeal draft is not needed. Nothing is due from the author until IGI sends somet
 when the revised files or the notice text arrive, verify every one of the 32 and 8 items against
 them, and in particular that Appendix A carries the 2.1.0 Section A wording and Appendix B the 2.0
 scoring model, before approving.
+
+**2026-12-16.** The [Aligned Minds chapter page](https://www.igi-global.com/chapter/aligned-minds-efficient-machines/395140) (ch005) shows "A correction to this
+manuscript has been published", dated December 3, 2026, and now lists pages 113–154. The
+[Beyond Intelligence chapter page](https://www.igi-global.com/chapter/beyond-intelligence/380428) (ch007) shows no notice yet and still lists pages
+257–286. Next: read both corrected chapters through the author account and verify the items
+above.
 
 ### 12. Co-author agreement, and the two remaining letters — 2026-09-26
 
