@@ -24,52 +24,48 @@ on:
         default: false
         type: boolean
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   release:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Full history so the tag lands on a real commit, not a shallow stub.
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Resolve the tag
         id: tag
-        # On workflow_dispatch the tag comes from the input and must not exist yet. On a tag
-        # push it is the pushed ref, which by definition already exists, and the release is
-        # created on that tag rather than on a target commit.
+        env:
+          REQUESTED_TAG: ${{ inputs.tag }}
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
-            tag="$GITHUB_REF_NAME"
-            target=""
-            case "$tag" in *-*) prerelease="--prerelease" ;; *) prerelease="" ;; esac
-          else
-            tag="${{ inputs.tag }}"
-            if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
-              echo "::error::Tag $tag already exists."
-              exit 1
-            fi
-            target="--target ${{ github.sha }}"
-            prerelease="${{ inputs.prerelease && '--prerelease' || '' }}"
+          tag="$GITHUB_REF_NAME"
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            tag="$REQUESTED_TAG"
           fi
-          {
-            echo "tag=$tag"
-            echo "target=$target"
-            echo "prerelease=$prerelease"
-          } >> "$GITHUB_OUTPUT"
-          echo "Releasing $tag (${{ github.event_name }})${prerelease:+ as a pre-release}."
+          if [[ ! "$tag" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]]; then
+            echo "::error::Expected a version tag such as 4.0.0 or 4.0.0-beta.1."
+            exit 1
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]] && git show-ref --verify --quiet "refs/tags/$tag"; then
+            echo "::error::Tag $tag already exists."
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Verify the tag matches the version in the tree
         # A release whose tag disagrees with the citation metadata is worse than no release:
         # the Zenodo deposit and the "cite this" metadata would say different things, which is
         # exactly the class of defect the 4.0.0 corrigendum exists to correct.
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
         run: |
-          expected="${{ steps.tag.outputs.tag }}"
-          expected="${expected#v}"
+          expected="${RELEASE_TAG#v}"
           # Match the top-level `version:` key only (column 0), so the nested fields under
           # preferred-citation cannot be picked up instead.
           cff=$(python3 -c 'import re,pathlib; m=re.search(r"^version:\s*\"?([^\"\s]+)\"?\s*$", pathlib.Path("CITATION.cff").read_text(), re.M); print(m.group(1) if m else "")')
@@ -87,13 +83,14 @@ jobs:
 
       - name: Extract the changelog section for this version
         id: notes
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
         run: |
-          version="${{ steps.tag.outputs.tag }}"
-          version="${version#v}"
+          version="${RELEASE_TAG#v}"
           # The section runs from its own heading to the next version heading. The headings use
           # an em dash ("## [4.0.0] — 2026-08-04"), so match on the bracketed version alone.
           awk -v v="$version" '
-            $0 ~ "^## \\[" v "\\]" { found = 1; next }
+            index($0, "## [" v "]") == 1 { found = 1; next }
             found && /^## \[/ { exit }
             found { print }
           ' CHANGELOG.md > release-notes.md
@@ -106,13 +103,20 @@ jobs:
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+          PRERELEASE: ${{ inputs.prerelease }}
         run: |
-          tag="${{ steps.tag.outputs.tag }}"
-          # $target and $prerelease are intentionally unquoted: each is either empty or a flag.
-          # shellcheck disable=SC2086
-          gh release create "$tag" \
-            --title "$tag" \
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            args+=(--verify-tag)
+          else
+            args+=(--target "$GITHUB_SHA")
+          fi
+          if [[ "${RELEASE_TAG%%+*}" == *-* || "$PRERELEASE" == "true" ]]; then
+            args+=(--prerelease)
+          fi
+          gh release create "$RELEASE_TAG" \
+            --title "$RELEASE_TAG" \
             --notes-file release-notes.md \
-            ${{ steps.tag.outputs.target }} \
-            ${{ steps.tag.outputs.prerelease }}
-          echo "### Released [$tag](${{ github.server_url }}/${{ github.repository }}/releases/tag/$tag)" >> "$GITHUB_STEP_SUMMARY"
+            "${args[@]}"
+          echo "### Released [$RELEASE_TAG]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$RELEASE_TAG)" >> "$GITHUB_STEP_SUMMARY"

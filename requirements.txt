@@ -25,11 +25,14 @@ spikingjelly>=2.1.0; python_version >= "3.11"
 
 # Efficient Training and Quantization (optional; used by the quantized conversion paths)
 bitsandbytes>=0.50.2,<1.0.0
-accelerate>=1.16.0,<2.0.0
+# Accelerate 1.16 and PEFT 0.22 require Python 3.11 or newer.
+accelerate>=1.15.0,<1.16.0; python_version < "3.11"
+accelerate>=1.16.0,<2.0.0; python_version >= "3.11"
 
 # Parameter-efficient finetuning (LoRA adapters for distillation)
 # peft below 0.17 imports HybridCache, which transformers 5 removed.
-peft>=0.22.0,<1.0.0
+peft>=0.21.3,<0.22.0; python_version < "3.11"
+peft>=0.22.0,<1.0.0; python_version >= "3.11"
 
 # Progress Monitoring
 tqdm>=4.70.1
