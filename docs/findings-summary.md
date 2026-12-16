@@ -40,8 +40,8 @@ Detail: [`corrigendum-2026-07.md`](corrigendum-2026-07.md),
 **Affects the paper.** The V1 mechanism claims (gradients flow through the spiking neurons,
 firing properties are fine-tuned, L1 regularises spiking) describe intended behaviour that
 did not occur. No published *number* is wrong — the paper reports no V1 metrics — so this
-is a corrigendum, not a retraction. The submission text is drafted and blocked only on the
-venue. A citation error is also recorded: the version cited for V1 contains no V1 code.
+is a corrigendum, not a retraction. IGI Global accepted it, and the chapter page shows a
+correction notice dated December 3, 2026 ([Aligned Minds, Efficient Machines](https://www.igi-global.com/chapter/aligned-minds-efficient-machines/395140)). A citation error is also recorded: the version cited for V1 contains no V1 code.
 
 ## Finding 2 — the energy premise: coverage, not sparsity
 
@@ -149,7 +149,9 @@ and prediction diversity alongside loss and similarity, or it certifies dead net
 
 ## Recommended next steps
 
-1. **File the corrigendum** — a live obligation, drafted, blocked only on the venue.
+1. **Corrigendum filed and accepted.** IGI Global's correction notice for the chapter is
+   dated December 3, 2026 ([chapter page](https://www.igi-global.com/chapter/aligned-minds-efficient-machines/395140)). What remains is checking the corrected
+   chapter text against the marked copy.
 2. **Fold Findings 2–3 into the paper** as the honest current state of V2: the fixes make
    conversion faithful, and post-hoc conversion without training does not yet yield a
    usable spiking model. This strengthens the paper's existing caveats rather than
