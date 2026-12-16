@@ -86,18 +86,21 @@ STAC V1 implements:
 ## Usage
 
 ```bash
+# Build a small random-weight fixture for offline smoke tests.
+python scripts/make_test_models.py --out local/test-models
+
 # Run the repo-native STAC V1 pipeline smoke (recommended)
 # Demonstrates *hybrid fine-tuning*: frozen GPT-2 backbone + trained spiking/memory head
 # Writes a simulation-time Loihi constraints report under stac_v1_output/
-python scripts/run_stac_v1.py --model_name sshleifer/tiny-gpt2 --steps 3
+python scripts/run_stac_v1.py --model_name local/test-models/tiny-gpt2 --steps 3
 
 # Provide your own texts (either a file, or repeated --text args)
-python scripts/run_stac_v1.py --model_name sshleifer/tiny-gpt2 --texts_file local/paper_excerpts.txt --steps 5
-python scripts/run_stac_v1.py --model_name sshleifer/tiny-gpt2 --text "Hello." --text "Neuromorphic edge is constrained." --steps 3
+python scripts/run_stac_v1.py --model_name local/test-models/tiny-gpt2 --texts_file local/paper_excerpts.txt --steps 5
+python scripts/run_stac_v1.py --model_name local/test-models/tiny-gpt2 --text "Hello." --text "Neuromorphic edge is constrained." --steps 3
 
 # Optional checkpointing (weights + config + last_run_summary snapshot)
-python scripts/run_stac_v1.py --model_name sshleifer/tiny-gpt2 --steps 3 --checkpoint_out stac_v1_output/checkpoint.pth
-python scripts/run_stac_v1.py --model_name sshleifer/tiny-gpt2 --steps 1 --checkpoint_in  stac_v1_output/checkpoint.pth
+python scripts/run_stac_v1.py --model_name local/test-models/tiny-gpt2 --steps 3 --checkpoint_out stac_v1_output/checkpoint.pth
+python scripts/run_stac_v1.py --model_name local/test-models/tiny-gpt2 --steps 1 --checkpoint_in  stac_v1_output/checkpoint.pth
 ```
 
 ## Evolution to STAC V2
