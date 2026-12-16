@@ -39,11 +39,16 @@ STAC (Spiking Transformer Augmenting Cognition) is a research framework that exp
 
 ## Quick Start
 
+Use Python 3.11 through 3.14 in a fresh virtual environment. If you're upgrading
+from Python 3.10, follow the [installation notes](docs/hardware_requirements.md#installation-notes)
+to keep your old environment available for reproducing published runs.
+
 ```bash
 # 1. Install dependencies
 pip install -r requirements.txt
 
-# 1b. (Optional) Build tiny local models so everything below runs without network access
+# 1b. (Optional) Build local test models for offline V1 checks.
+# The DistilGPT-2 examples below still need a cached model or network access.
 python scripts/make_test_models.py --out local/test-models
 
 # 2. Convert DistilGPT-2 to an SNN
@@ -193,7 +198,7 @@ returning to that state.
 
 ### STAC V1
 - [STAC V1 Documentation](stac_v1/README.md): end-to-end training pipeline documentation.
-- Run it with `python scripts/run_stac_v1.py --model_name sshleifer/tiny-gpt2 --steps 3`.
+- After building the local test models in Quick Start, run `python scripts/run_stac_v1.py --model_name local/test-models/tiny-gpt2 --steps 3`.
 
 ## Testing and Validation
 

@@ -34,7 +34,7 @@ def _default_texts() -> list[str]:
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Run STAC V1 hybrid fine-tuning smoke pipeline (CPU/GPU).")
-    p.add_argument("--model_name", default="gpt2", help="HF model name (use sshleifer/tiny-gpt2 for fast smoke runs).")
+    p.add_argument("--model_name", default="gpt2", help="HF model name or path (use local/test-models/tiny-gpt2 after running scripts/make_test_models.py).")
     p.add_argument("--seq_length", type=int, default=64)
     p.add_argument("--dlpfc_output_size", type=int, default=64)
     p.add_argument("--hdm_dim", type=int, default=128)

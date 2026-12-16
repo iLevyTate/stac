@@ -32,7 +32,7 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
           BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
-          REQUIRED_JOBS: '["test (3.11)","documentation","test (3.10)"]'
+          REQUIRED_JOBS: '["test (3.11)","test (3.12)","test (3.13)","test (3.14)","documentation"]'
         run: |
           set -euo pipefail
           if [[ "$(gh api "repos/$GITHUB_REPOSITORY" --jq '.allow_auto_merge')" != true ]]; then
