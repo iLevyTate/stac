@@ -18,7 +18,7 @@ setuptools>=84.2.1
 spikingjelly>=2.1.0
 
 # Efficient training, quantized conversion and LoRA adapters for distillation
-bitsandbytes>=0.50.2,<1.0.0
+bitsandbytes>=0.51.0,<1.0.0
 accelerate>=1.16.0,<2.0.0
 peft>=0.22.0,<1.0.0
 
