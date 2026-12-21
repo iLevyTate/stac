@@ -5,6 +5,12 @@
 
 <img width="2560" height="1280" alt="GitHub social preview, 1280×640@2x" src="https://github.com/user-attachments/assets/eeb9e092-adaa-4a10-bee9-a9868eead531" />
 
+> **This repository is archived.** It was archived in December 2026 and is read-only: no
+> further updates are planned, and new issues and pull requests can't be opened. The code,
+> docs and measured results stay available under the MIT License. The last full CI run
+> passed on December 16, 2026 with Python 3.11 through 3.14; later dependency releases
+> haven't been tested. Work listed below as pending or planned was not completed.
+
 ## Overview
 
 STAC (Spiking Transformer Augmenting Cognition) is a research framework that explores two complementary approaches to spiking neural network (SNN) language modeling:
