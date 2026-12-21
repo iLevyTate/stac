@@ -7,8 +7,8 @@
 
 > **This repository is archived.** It was archived in December 2026 and is read-only: no
 > further updates are planned, and new issues and pull requests can't be opened. The code,
-> docs and measured results stay available under the MIT License. The last full CI run
-> passed on December 16, 2026 with Python 3.11 through 3.14; later dependency releases
+> docs and measured results stay available under the MIT License. The tests
+> last passed in December 2026 on Python 3.11 through 3.14; later dependency releases
 > haven't been tested. Work listed below as pending or planned was not completed.
 
 ## Overview
