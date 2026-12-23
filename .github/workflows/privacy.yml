@@ -1,0 +1,33 @@
+name: Public privacy
+on:
+  pull_request:
+  merge_group:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  privacy:
+    name: Public privacy check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Review files and outgoing commits without printing personal values
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+          TIP: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+        run: |
+          set -eu
+          checker=.github/privacy.py
+          if [ -n "$BASE" ] && git cat-file -e "$BASE:$checker" 2>/dev/null; then
+            git show "$BASE:$checker" > "$RUNNER_TEMP/privacy.py"
+            checker="$RUNNER_TEMP/privacy.py"
+          fi
+          python3 -I "$checker"
