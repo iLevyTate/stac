@@ -21,6 +21,20 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
+        fetch-depth: 0
+    - name: Review files and outgoing commits without printing personal values
+      shell: bash
+      env:
+        BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        TIP: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+      run: |
+        set -eu
+        checker=.github/privacy.py
+        if [ -n "$BASE" ] && git cat-file -e "$BASE:$checker" 2>/dev/null; then
+          git show "$BASE:$checker" > "$RUNNER_TEMP/privacy.py"
+          checker="$RUNNER_TEMP/privacy.py"
+        fi
+        python3 -I "$checker"
     - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
