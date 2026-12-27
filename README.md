@@ -11,6 +11,10 @@
 > last passed in December 2026 on Python 3.11 through 3.14; later dependency releases
 > haven't been tested. Work listed below as pending or planned was not completed.
 
+**Author:** Ben Kennedy (iLevyTate), ORCID [0009-0009-1337-0709](https://orcid.org/0009-0009-1337-0709)
+
+**Zenodo:** [10.5281/zenodo.14545340](https://doi.org/10.5281/zenodo.14545340). The newest deposited version is 4.0.0; the code here includes later fixes.
+
 ## Overview
 
 STAC (Spiking Transformer Augmenting Cognition) is a research framework that explores two complementary approaches to spiking neural network (SNN) language modeling:
