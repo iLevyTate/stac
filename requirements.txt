@@ -10,7 +10,7 @@ packaging>=26.4
 
 # Keep transitive dependencies patched even when a wheel index or an existing
 # environment supplies older versions that satisfy the upstream constraints.
-filelock>=4.3.0
+filelock>=4.6.1
 Pillow>=13.0.0
 setuptools>=84.2.1
 
